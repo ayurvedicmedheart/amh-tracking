@@ -435,6 +435,69 @@ else if (courier === "SHADOWFAX") {
     }
 }
   // =======================
+// TRUXCARGO
+// =======================
+else if (courier === "TRUXCARGO") {
+
+    const status = (data.status || "").toLowerCase();
+    const history = (data.history || "").toLowerCase();
+
+    stage = 1;
+
+    // Pickup partner is on the way: Booked ही रहेगा
+    if (
+        status.includes("out for pick up") ||
+        status.includes("out for pickup") ||
+        history.includes("out for pick up") ||
+        history.includes("out for pickup")
+    ) {
+        stage = 1;
+    }
+
+    // Shipment actually picked up
+    if (
+        status.includes("picked up") ||
+        status.includes("shipment picked") ||
+        status.includes("pickup complete") ||
+        history.includes("picked up") ||
+        history.includes("shipment picked")
+    ) {
+        stage = 2;
+    }
+
+    // Shipment received / moving between hubs
+    if (
+        status.includes("in transit") ||
+        status.includes("received at") ||
+        status.includes("bag received") ||
+        status.includes("shipped from") ||
+        status.includes("dispatched") ||
+        history.includes("in transit") ||
+        history.includes("received at") ||
+        history.includes("bag received") ||
+        history.includes("shipped from") ||
+        history.includes("dispatched")
+    ) {
+        stage = 3;
+    }
+
+    // Out for Delivery
+    if (
+        status.includes("out for delivery") ||
+        history.includes("out for delivery")
+    ) {
+        stage = 4;
+    }
+
+    // Delivered
+    if (
+        status.includes("delivered") ||
+        history.includes("delivered")
+    ) {
+        stage = 5;
+    }
+}
+  // =======================
 // INDIA POST
 // =======================
 else if (courier === "INDIA POST") {
