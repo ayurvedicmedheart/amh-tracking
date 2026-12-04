@@ -714,7 +714,7 @@ if (courier === "EKART") {
 let html = '<div class="timeline">';
 
 const rows = ((data.history)||'').split('\n');
-
+if ((data.courier || "").toUpperCase() === "SHADOWFAX") rows.reverse();
 rows.forEach((row,index)=>{
 
 if(row.trim()!==""){
