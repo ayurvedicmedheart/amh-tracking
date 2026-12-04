@@ -577,7 +577,7 @@ else if (courier === "TRUXCARGO") {
     ).toLowerCase().trim();
 
     const currentEvent = latestEvent || status;
-  console.log("TRUX DEBUG:", {status, latestRow, latestEvent, currentEvent});
+  console.warn("TRUX DEBUG:", {status, latestRow, latestEvent, currentEvent});
 
     // Default: Booked
     stage = 1;
