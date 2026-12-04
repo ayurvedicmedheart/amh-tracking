@@ -573,7 +573,7 @@ else if (courier === "TRUXCARGO") {
     const parts = latestRow.split("|");
 
     const latestEvent = (
-        parts.length >= 3 ? parts.slice(2).join("|") : status
+        parts.length >= 2 ? parts.slice(1).join("|") : status
     ).toLowerCase().trim();
 
     const currentEvent = latestEvent || status;
