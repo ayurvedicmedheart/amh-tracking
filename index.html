@@ -491,7 +491,50 @@ else if (courier === "INDIA POST") {
         stage = 5;
     }
 }
+// =======================
+// TRUXCARGO (Actual courier independent)
+// =======================
+else if (courier === "TRUXCARGO") {
 
+    const status = (data.status || "").toLowerCase();
+    const history = (data.history || "").toLowerCase();
+    const allEvents = status + " " + history;
+
+    stage = 1;
+
+    // Received / Picked Up
+    if (
+        allEvents.includes("picked up") ||
+        allEvents.includes("pickup complete") ||
+        allEvents.includes("shipment picked") ||
+        allEvents.includes("received at pickup")
+    ) {
+        stage = 2;
+    }
+
+    // Transit
+    if (
+        allEvents.includes("in transit") ||
+        allEvents.includes("bag received") ||
+        allEvents.includes("received at") ||
+        allEvents.includes("shipped from") ||
+        allEvents.includes("dispatched") ||
+        allEvents.includes("hub") ||
+        allEvents.includes("facility")
+    ) {
+        stage = 3;
+    }
+
+    // Out For Delivery
+    if (allEvents.includes("out for delivery")) {
+        stage = 4;
+    }
+
+    // Delivered
+    if (allEvents.includes("delivered")) {
+        stage = 5;
+    }
+}
 document.getElementById("progressBar").innerHTML = `
 <div style="text-align:center;margin:20px 0;">
 
