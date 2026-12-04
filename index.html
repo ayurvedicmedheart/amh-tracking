@@ -560,47 +560,72 @@ else if (courier === "INDIA POST") {
 else if (courier === "TRUXCARGO") {
 
 
-    const status = (data.status || "").toLowerCase();
-    const history = (data.history || "").toLowerCase();
-    const allEvents = status + " " + history;
+    else if (courier === "TRUXCARGO") {
+
+    const status = (data.status || "").toLowerCase().trim();
+
+    // History में सबसे नया Event पहली पंक्ति में है
+    const rows = (data.history || "")
+        .split("\n")
+        .filter(row => row.trim() !== "");
+
+    const latestRow = rows.length ? rows[0] : "";
+
+    const parts = latestRow.split("|");
+
+    const latestEvent = (
+        parts.length >= 3 ? parts.slice(2).join("|") : status
+    ).toLowerCase().trim();
+
+    const currentEvent = latestEvent || status;
 
     // Default: Booked
     stage = 1;
 
     // Delivered
-    if (allEvents.includes("delivered")) {
+    if (
+        currentEvent.includes("delivered")
+    ) {
         stage = 5;
     }
 
     // Out For Delivery
     else if (
-        allEvents.includes("out for delivery") ||
-        allEvents.includes("ofd")
+        currentEvent.includes("out for delivery") ||
+        currentEvent.includes("ofd")
     ) {
         stage = 4;
     }
 
     // Transit
     else if (
-        allEvents.includes("in transit") ||
-        allEvents.includes("bag received") ||
-        allEvents.includes("shipped from") ||
-        allEvents.includes("dispatched") ||
-        allEvents.includes("received at") ||
-        allEvents.includes("hub") ||
-        allEvents.includes("facility")
+        currentEvent.includes("in transit") ||
+        currentEvent.includes("bag received") ||
+        currentEvent.includes("shipped from") ||
+        currentEvent.includes("dispatched") ||
+        currentEvent.includes("received at") ||
+        currentEvent.includes("hub") ||
+        currentEvent.includes("facility")
     ) {
         stage = 3;
     }
 
-    // Received / Picked Up
+    // Picked Up = Received
     else if (
-        allEvents.includes("picked up") ||
-        allEvents.includes("pickup complete") ||
-        allEvents.includes("shipment picked") ||
-        allEvents.includes("received at pickup")
+        currentEvent.includes("picked up") ||
+        currentEvent.includes("pickup complete") ||
+        currentEvent.includes("shipment picked")
     ) {
         stage = 2;
+    }
+
+    // Booked / Out for Pickup = Stage 1
+    else if (
+        currentEvent.includes("out for pick up") ||
+        currentEvent.includes("out for pickup") ||
+        currentEvent.includes("booked")
+    ) {
+        stage = 1;
     }
 }
 document.getElementById("progressBar").innerHTML = `
